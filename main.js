@@ -11,7 +11,7 @@ let download=document.getElementById("download");
 let img=document.getElementById("img");
 
 
-let reset = document.querySelector('span');
+let reset = document.getElementById('reset');
 let imgBox = document.querySelector('.img-box');
 
 const canvas = document.getElementById("canvas");
@@ -37,8 +37,9 @@ onload = function (){
 }
 upload.onchange = function(){
     resetValue();
-    download.style.display= 'block';
-    reset.style.display= 'block';
+    
+    download.style.display = 'inline-flex';
+    reset.style.display = 'inline-flex';   
     imgBox.style.display='block';
     let file = new FileReader();
     file.readAsDataURL(upload.files[0]);

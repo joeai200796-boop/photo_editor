@@ -18,8 +18,15 @@
         <canvas id="canvas"></canvas>
     </div>
 <div class="upload">
-    <label for="upload">Upload</label>
-    <input type="file" id="upload">
+    <label for="upload">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+        <span>Upload Image</span>
+    </label>
+    <input type="file" id="upload" accept="image/*">
 </div>
 </div> <!--img-->
 <div class="filters">
@@ -54,15 +61,33 @@
 </li>
 </ul>
 <div class="action-buttons">
-    <a download="Joe_Advertise Photo Editor" id="download">Download</a>
-    <span onclick="resetValue()">Reset</span>
+    <a download="Joe_Advertise Photo Editor" id="download">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Download
+    </a>
+    <span id="reset" onclick="resetValue()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+        Reset
+    </span>
 </div>
 </div> <!--filters-->
 
 
 
 </div> <!--maincontainer-->
-
+<footer class="credits-footer">
+    <a href="https://joeadvertiseeg.vercel.app/" target="_blank" class="credit-badge">
+        <img src="joe ads logo .egy.png" alt="Joe Advertise">
+        <span>Designed &amp; Developed by <strong>Joe Advertise</strong></span>
+    </a>
+</footer>
 <script src="main.js"></script>
 </body>
 </html>
