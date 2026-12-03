@@ -22,6 +22,9 @@ const compareBtn = document.getElementById("compare-btn");
 
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
+// تحميل اللوجو لاستخدامه كعلامة مائية عند التحميل
+const brandLogo = new Image();
+brandLogo.src = "joe ads logo .egy.png"; // تأكد إن الاسم مطابق لاسم ملف اللوجو عندك
 const dimensionsBadge = document.getElementById("dimensions-badge");
 let currentRatio = "free"; // النسبة الحالية للقص
 let currentFileName = "image"; // حفظ اسم الملف سواء جه من Upload أو Paste
@@ -257,14 +260,83 @@ compareBtn.addEventListener("touchend", () => applyChanges(false));
 
 // 11. التحميل بالصيغة المختارة واسم الملف الأصلي
 download.onclick = function () {
-    const mimeType = exportFormat.value; // image/png | image/jpeg | image/webp
+    const mimeType = exportFormat.value;
     const extension = mimeType.split("/")[1].replace("jpeg", "jpg");
-    const originalName = upload.files[0] ? upload.files[0].name.replace(/\.[^/.]+$/, "") : "image";
 
-    download.download = `${originalName}-edited(©Joe_Advertise).${extension}`;
-    download.href = canvas.toDataURL(mimeType, 0.92);
+    // 1. إنشاء كانفاس مؤقت بنفس أبعاد الصورة النهائية
+    const exportCanvas = document.createElement("canvas");
+    const exportCtx = exportCanvas.getContext("2d");
+    exportCanvas.width = canvas.width;
+    exportCanvas.height = canvas.height;
+
+    // 2. إذا اختار المستخدم صيغة JPG، نضع خلفية بيضاء لمنع تحول الشفافية للأسود
+    if (mimeType === "image/jpeg") {
+        exportCtx.fillStyle = "#ffffff";
+        exportCtx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+    }
+
+    // 3. نسخ الصورة المعدلة بكل فلاترها للكانفاس المؤقت
+    exportCtx.drawImage(canvas, 0, 0);
+
+    // 4. حساب مقاسات العلامة المائية كنسبة من عرض الصورة (عشان تناسب الصور الصغيرة والكبيرة)
+    const minSide = Math.min(exportCanvas.width, exportCanvas.height);
+    const padding = Math.max(12, Math.round(minSide * 0.025));      // هامش من الحواف
+    const logoSize = Math.max(24, Math.round(minSide * 0.055));     // حجم اللوجو الدائري
+    const fontSize = Math.max(12, Math.round(minSide * 0.028));     // حجم الخط
+    const text = "Edited by Joe Advertise";
+
+    exportCtx.font = `bold ${fontSize}px sans-serif`;
+    const textWidth = exportCtx.measureText(text).width;
+
+    // مقاس الكبسولة الخلفية للعلامة المائية
+    const badgePaddingX = Math.round(fontSize * 0.7);
+    const badgePaddingY = Math.round(fontSize * 0.45);
+    const badgeWidth = logoSize + textWidth + badgePaddingX * 2.5;
+    const badgeHeight = logoSize + badgePaddingY * 2;
+
+    // إحداثيات الركن السفلي الأيمن
+    const badgeX = exportCanvas.width - badgeWidth - padding;
+    const badgeY = exportCanvas.height - badgeHeight - padding;
+
+    // 5. رسم خلفية الكبسولة شبه الشفافة (بنفس هوية البراند)
+    exportCtx.save();
+    exportCtx.globalAlpha = 0.85;
+    exportCtx.fillStyle = "#110039";
+    exportCtx.beginPath();
+    exportCtx.roundRect(badgeX, badgeY, badgeWidth, badgeHeight, badgeHeight / 2);
+    exportCtx.fill();
+
+    // إطار بنفسجي فاتح خفيف حول الكبسولة
+    exportCtx.strokeStyle = "#c4b5fd";
+    exportCtx.lineWidth = Math.max(1, Math.round(minSide * 0.002));
+    exportCtx.stroke();
+
+    // 6. رسم اللوجو الدائري داخل الكبسولة
+    if (brandLogo.complete && brandLogo.naturalWidth > 0) {
+        const logoX = badgeX + badgePaddingX * 0.7;
+        const logoY = badgeY + badgePaddingY;
+
+        exportCtx.save();
+        exportCtx.beginPath();
+        exportCtx.arc(logoX + logoSize / 2, logoY + logoSize / 2, logoSize / 2, 0, Math.PI * 2);
+        exportCtx.clip();
+        exportCtx.drawImage(brandLogo, logoX, logoY, logoSize, logoSize);
+        exportCtx.restore();
+    }
+
+    // 7. كتابة نص حقوق الملكية بجانب اللوجو
+    exportCtx.fillStyle = "#ffffff";
+    exportCtx.textBaseline = "middle";
+    const textX = badgeX + logoSize + badgePaddingX * 1.4;
+    const textY = badgeY + badgeHeight / 2;
+    exportCtx.fillText(text, textX, textY);
+    exportCtx.restore();
+
+    // 8. تصدير الصورة النهائية بالعلامة المائية واسم البراند
+    download.download = `${currentFileName}-Joe_Advertise.${extension}`;
+    download.href = exportCanvas.toDataURL(mimeType, 0.92);
 };
-// تفعيل أزرار القص السريع (1:1, 9:16, 16:9, Full)
+// 12. تفعيل أزرار القص السريع (Full, 1:1, 9:16, 16:9)
 document.querySelectorAll(".crop-btn").forEach(btn => {
     btn.addEventListener("click", () => {
         document.querySelectorAll(".crop-btn").forEach(b => b.classList.remove("active"));
@@ -274,7 +346,7 @@ document.querySelectorAll(".crop-btn").forEach(btn => {
     });
 });
 
-// ميزة لصق الصور مباشرة من الحافظة (Ctrl + V)
+// 13. ميزة لصق الصور مباشرة من الحافظة (Ctrl + V)
 window.addEventListener("paste", (e) => {
     const items = e.clipboardData?.items;
     if (!items) return;
