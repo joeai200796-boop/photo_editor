@@ -1,93 +1,174 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Photo Editor</title>
-	<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Joe Advertise Pro Photo Editor - Edit, filter, transform, and export images directly in your browser.">
+    <title>Photo Editor | Joe Advertise</title>
+    <!-- 1. أيقونة التاب (Favicon) -->
+    <link rel="icon" type="image/png" href="joe ads logo .egy.png">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
 <header class="app-header">
     <img src="joe ads logo .egy.png" alt="Joe Advertise Logo" class="logo">
     <h1 class="main-title">Photo Editor</h1>
 </header>
+
 <div class="container">
-<div class="img">
-    <div class="img-box">
-        <img id="img">
-        <canvas id="canvas"></canvas>
-    </div>
-<div class="upload">
-    <label for="upload">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="17 8 12 3 7 8"></polyline>
-            <line x1="12" y1="3" x2="12" y2="15"></line>
-        </svg>
-        <span>Upload Image</span>
-    </label>
-    <input type="file" id="upload" accept="image/*">
-</div>
-</div> <!--img-->
-<div class="filters">
-<ul>
-<li>
-<label for="saturate">Saturate</label>
-<input type="range" id="saturate" min="0" max="200" value="100">
-</li>
-<li>
-<label for="contrast">Contrast</label>
-<input type="range" id="contrast" min="0" max="200" value="100">
-</li>
-<li>
-<label for="brightness">Brightness </label>
-<input type="range" id="brightness" min="0" max="200" value="100">
-</li>
-<li>
-<label for="sepia">Sepia</label>
-<input type="range" id="sepia" min="0" max="200" value="0">
-</li>
-<li>
-<label for="grayscale">Grayscale</label>
-<input type="range" id="grayscale"step="0.1" min="0" max="1" value="0">
-</li>
-<li>
-<label for="blur">Blur</label>
-<input type="range" id="blur"step="0.1" min="0" max="10" value="0">
-</li>
-<li>
-<label for="hue-rotate">Hue Rotate</label>
-<input type="range" id="hue-rotate"min="0" max="350" value="0">
-</li>
-</ul>
-<div class="action-buttons">
-    <a download="Joe_Advertise Photo Editor" id="download">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-        </svg>
-        Download
-    </a>
-    <span id="reset" onclick="resetValue()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="1 4 1 10 7 10"></polyline>
-            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
-        </svg>
-        Reset
-    </span>
-</div>
-</div> <!--filters-->
+    <!-- ================= قسم الصورة والأدوات العلوية ================= -->
+    <div class="img" id="drop-zone">
+        
+        <!-- 2. شاشة البداية قبل رفع الصورة (Drag & Drop) -->
+        <div class="drop-placeholder" id="drop-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <p>Drag &amp; Drop your image here</p>
+            <span>Supports PNG, JPG, WEBP</span>
+        </div>
 
+        <!-- 3. صندوق الصورة والكانفاس -->
+        <div class="img-box">
+            <img id="img">
+            <canvas id="canvas"></canvas>
+            <!-- زرار مقارنة قبل/بعد (يظهر عند وجود صورة) -->
+            <button type="button" class="compare-btn" id="compare-btn" title="Hold to see original">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                Compare
+            </button>
+        </div>
 
+        <!-- 4. شريط أدوات التدوير والقلب + زرار الرفع -->
+        <div class="image-controls">
+            <div class="transform-tools" id="transform-tools">
+                <button type="button" id="rotate-left" title="Rotate Left 90°">↺</button>
+                <button type="button" id="rotate-right" title="Rotate Right 90°">↻</button>
+                <button type="button" id="flip-h" title="Flip Horizontal">⇄</button>
+                <button type="button" id="flip-v" title="Flip Vertical">⇅</button>
+            </div>
 
-</div> <!--maincontainer-->
+            <div class="upload">
+                <label for="upload">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <span>Upload Image</span>
+                </label>
+                <input type="file" id="upload" accept="image/*">
+            </div>
+        </div>
+    </div> <!-- نهاية قسم الصورة -->
+
+    <!-- ================= قسم الفلاتر والتحكم ================= -->
+    <div class="filters disabled" id="filters-panel">
+        
+        <!-- 5. فلاتر جاهزة بضغطة واحدة (Presets) -->
+        <div class="presets-bar">
+            <button type="button" class="preset-btn active" data-preset="normal">Normal</button>
+            <button type="button" class="preset-btn" data-preset="vintage">Vintage</button>
+            <button type="button" class="preset-btn" data-preset="bw">B&amp;W</button>
+            <button type="button" class="preset-btn" data-preset="warm">Warm</button>
+            <button type="button" class="preset-btn" data-preset="cool">Cool</button>
+        </div>
+
+        <!-- 6. قائمة السلايدرز مع عرض القيمة الرقمية -->
+        <ul>
+            <li>
+                <div class="filter-header">
+                    <label for="saturate">Saturate</label>
+                    <span class="filter-val" id="saturate-val">100%</span>
+                </div>
+                <input type="range" id="saturate" min="0" max="200" value="100" data-default="100" data-unit="%">
+            </li>
+            <li>
+                <div class="filter-header">
+                    <label for="contrast">Contrast</label>
+                    <span class="filter-val" id="contrast-val">100%</span>
+                </div>
+                <input type="range" id="contrast" min="0" max="200" value="100" data-default="100" data-unit="%">
+            </li>
+            <li>
+                <div class="filter-header">
+                    <label for="brightness">Brightness</label>
+                    <span class="filter-val" id="brightness-val">100%</span>
+                </div>
+                <input type="range" id="brightness" min="0" max="200" value="100" data-default="100" data-unit="%">
+            </li>
+            <li>
+                <div class="filter-header">
+                    <label for="sepia">Sepia</label>
+                    <span class="filter-val" id="sepia-val">0%</span>
+                </div>
+                <input type="range" id="sepia" min="0" max="200" value="0" data-default="0" data-unit="%">
+            </li>
+            <li>
+                <div class="filter-header">
+                    <label for="grayscale">Grayscale</label>
+                    <span class="filter-val" id="grayscale-val">0</span>
+                </div>
+                <input type="range" id="grayscale" step="0.1" min="0" max="1" value="0" data-default="0" data-unit="">
+            </li>
+            <li>
+                <div class="filter-header">
+                    <label for="blur">Blur</label>
+                    <span class="filter-val" id="blur-val">0px</span>
+                </div>
+                <input type="range" id="blur" step="0.1" min="0" max="10" value="0" data-default="0" data-unit="px">
+            </li>
+            <li>
+                <div class="filter-header">
+                    <label for="hue-rotate">Hue Rotate</label>
+                    <span class="filter-val" id="hue-rotate-val">0deg</span>
+                </div>
+                <input type="range" id="hue-rotate" min="0" max="350" value="0" data-default="0" data-unit="deg">
+            </li>
+        </ul>
+
+        <!-- 7. أزرار التنفيذ + اختيار صيغة التحميل -->
+        <div class="action-buttons" id="action-buttons">
+            <select id="export-format" title="Export Format">
+                <option value="image/png">PNG</option>
+                <option value="image/jpeg">JPG</option>
+                <option value="image/webp">WEBP</option>
+            </select>
+
+            <a id="download">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download
+            </a>
+
+            <span id="reset" onclick="resetValue()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="1 4 1 10 7 10"></polyline>
+                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                </svg>
+                Reset
+            </span>
+        </div>
+    </div> <!-- نهاية قسم الفلاتر -->
+
+</div> <!-- نهاية الحاوية الرئيسية -->
+
 <footer class="credits-footer">
     <a href="https://joeadvertiseeg.vercel.app/" target="_blank" class="credit-badge">
         <img src="joe ads logo .egy.png" alt="Joe Advertise">
         <span>Designed &amp; Developed by <strong>Joe Advertise</strong></span>
     </a>
 </footer>
+
 <script src="main.js"></script>
 </body>
 </html>
