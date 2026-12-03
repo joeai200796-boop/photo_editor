@@ -22,7 +22,9 @@ const compareBtn = document.getElementById("compare-btn");
 
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
-
+const dimensionsBadge = document.getElementById("dimensions-badge");
+let currentRatio = "free"; // النسبة الحالية للقص
+let currentFileName = "image"; // حفظ اسم الملف سواء جه من Upload أو Paste
 // متغيرات حالة التدوير والقلب
 let rotateDeg = 0;
 let flipH = 1;
@@ -41,19 +43,40 @@ const presets = {
 function applyChanges(isComparing = false) {
     if (!img.src) return;
 
-    // إذا تم تدوير الصورة 90 أو 270 درجة، نعكس العرض والارتفاع للكانفاس
+    // 1. حساب أبعاد الصورة بعد التدوير
     const isRotatedSideways = Math.abs(rotateDeg) % 180 === 90;
-    canvas.width = isRotatedSideways ? img.naturalHeight : img.naturalWidth;
-    canvas.height = isRotatedSideways ? img.naturalWidth : img.naturalHeight;
+    const baseW = isRotatedSideways ? img.naturalHeight : img.naturalWidth;
+    const baseH = isRotatedSideways ? img.naturalWidth : img.naturalHeight;
 
-    ctx.save(); // حفظ الحالة الأصلية قبل التحويل
+    // 2. حساب أبعاد القص من المنتصف (Center Crop) حسب النسبة المختارة
+    let targetW = baseW;
+    let targetH = baseH;
 
-    // نقل نقطة الأصل لمنتصف الكانفاس لتطبيق التدوير والقلب من المركز
+    if (currentRatio !== "free") {
+        const [rw, rh] = currentRatio.split(":").map(Number);
+        const desiredRatio = rw / rh;
+        const currentImgRatio = baseW / baseH;
+
+        if (currentImgRatio > desiredRatio) {
+            // الصورة أعرض من المطلوب -> نقص من العرض
+            targetW = Math.round(baseH * desiredRatio);
+        } else {
+            // الصورة أطول من المطلوب -> نقص من الارتفاع
+            targetH = Math.round(baseW / desiredRatio);
+        }
+    }
+
+    canvas.width = targetW;
+    canvas.height = targetH;
+
+    // تحديث شارة الأبعاد بالبكسل الحقيقي
+    dimensionsBadge.textContent = `${targetW} × ${targetH} px`;
+
+    ctx.save();
     ctx.translate(canvas.width / 2, canvas.height / 2);
     ctx.rotate((rotateDeg * Math.PI) / 180);
     ctx.scale(flipH, flipV);
 
-    // تطبيق الفلاتر (أو إلغاؤها مؤقتاً أثناء الضغط على زرار Compare)
     if (isComparing) {
         ctx.filter = "none";
     } else {
@@ -68,9 +91,8 @@ function applyChanges(isComparing = false) {
         `;
     }
 
-    // رسم الصورة متمركزة حول نقطة الأصل الجديدة
     ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
-    ctx.restore(); // استعادة الحالة الأصلية
+    ctx.restore();
 }
 
 // 3. تحديث الأرقام المعروضة جنب كل سلايدر
@@ -85,6 +107,9 @@ function updateLabels() {
 
 // 4. إعادة ضبط كل القيم (Reset)
 function resetValue() {
+    currentRatio = "free";
+document.querySelectorAll(".crop-btn").forEach(btn => btn.classList.remove("active"));
+document.querySelector('[data-ratio="free"]').classList.add("active");
     saturate.value = "100";
     contrast.value = "100";
     brightness.value = "100";
@@ -113,6 +138,7 @@ window.onload = function () {
 
 // 6. دالة موحدة لمعالجة أي صورة (سواء من Upload أو Drag & Drop)
 function loadImageFile(file) {
+    currentFileName = file.name ? file.name.replace(/\.[^/.]+$/, "") : "pasted-image";
     if (!file || !file.type.startsWith("image/")) return;
 
     const reader = new FileReader();
@@ -235,6 +261,29 @@ download.onclick = function () {
     const extension = mimeType.split("/")[1].replace("jpeg", "jpg");
     const originalName = upload.files[0] ? upload.files[0].name.replace(/\.[^/.]+$/, "") : "image";
 
-    download.download = `${originalName}-edited(Joe_Advertise).${extension}`;
+    download.download = `${originalName}-edited(©Joe_Advertise).${extension}`;
     download.href = canvas.toDataURL(mimeType, 0.92);
 };
+// تفعيل أزرار القص السريع (1:1, 9:16, 16:9, Full)
+document.querySelectorAll(".crop-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+        document.querySelectorAll(".crop-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentRatio = btn.dataset.ratio;
+        applyChanges();
+    });
+});
+
+// ميزة لصق الصور مباشرة من الحافظة (Ctrl + V)
+window.addEventListener("paste", (e) => {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+
+    for (let item of items) {
+        if (item.type.startsWith("image/")) {
+            const file = item.getAsFile();
+            loadImageFile(file);
+            break;
+        }
+    }
+});

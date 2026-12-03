@@ -377,11 +377,59 @@ canvas {
     color: #ffffff;
     font-weight: 700;
 }
+/* شارة عرض أبعاد الصورة في الركن الشمال فوق */
+.dimensions-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(17, 0, 57, 0.85);
+    color: #e9d5ff;
+    border: 1px solid rgba(196, 181, 253, 0.4);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(4px);
+    pointer-events: none;
+}
 
+/* فاصل رأسي صغير بين أدوات التدوير وأزرار القص */
+.tool-divider {
+    width: 1px;
+    height: 22px;
+    background: rgba(196, 181, 253, 0.35);
+    margin: 0 4px;
+    align-self: center;
+}
+
+/* أزرار نسب القص (1:1, 9:16, 16:9) */
+.transform-tools button.crop-btn {
+    width: auto;
+    padding: 0 10px;
+    border-radius: 18px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.transform-tools button.crop-btn.active {
+    background: #7c3aed;
+    border-color: #ffffff;
+    box-shadow: 0 0 10px rgba(124, 58, 237, 0.6);
+}
 /* =========================================
    تنسيق الموبايل
    ========================================= */
 @media screen and (max-width: 900px) {
+    .dimensions-badge {
+    font-size: 10px;
+    padding: 4px 8px;
+}
+
+.transform-tools button.crop-btn {
+    padding: 0 7px;
+    font-size: 10px;
+}
     body {
         padding: 8px 10px;
         height: 100dvh;

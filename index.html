@@ -32,27 +32,32 @@
         </div>
 
         <!-- 3. صندوق الصورة والكانفاس -->
-        <div class="img-box">
-            <img id="img">
-            <canvas id="canvas"></canvas>
-            <!-- زرار مقارنة قبل/بعد (يظهر عند وجود صورة) -->
-            <button type="button" class="compare-btn" id="compare-btn" title="Hold to see original">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                    <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-                Compare
-            </button>
-        </div>
+  <div class="img-box">
+    <img id="img">
+    <canvas id="canvas"></canvas>
+    <span class="dimensions-badge" id="dimensions-badge">0 × 0 px</span>
+    <button type="button" class="compare-btn" id="compare-btn" title="Hold to see original">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        Compare
+    </button>
+</div>
 
         <!-- 4. شريط أدوات التدوير والقلب + زرار الرفع -->
         <div class="image-controls">
-            <div class="transform-tools" id="transform-tools">
-                <button type="button" id="rotate-left" title="Rotate Left 90°">↺</button>
-                <button type="button" id="rotate-right" title="Rotate Right 90°">↻</button>
-                <button type="button" id="flip-h" title="Flip Horizontal">⇄</button>
-                <button type="button" id="flip-v" title="Flip Vertical">⇅</button>
-            </div>
+       <div class="transform-tools" id="transform-tools">
+    <button type="button" id="rotate-left" title="Rotate Left 90°">↺</button>
+    <button type="button" id="rotate-right" title="Rotate Right 90°">↻</button>
+    <button type="button" id="flip-h" title="Flip Horizontal">⇄</button>
+    <button type="button" id="flip-v" title="Flip Vertical">⇅</button>
+    <span class="tool-divider"></span>
+    <button type="button" class="crop-btn active" data-ratio="free" title="Original Ratio">Full</button>
+    <button type="button" class="crop-btn" data-ratio="1:1" title="Square Post (1:1)">1:1</button>
+    <button type="button" class="crop-btn" data-ratio="9:16" title="Story / Reels (9:16)">9:16</button>
+    <button type="button" class="crop-btn" data-ratio="16:9" title="Landscape / YouTube (16:9)">16:9</button>
+</div>
 
             <div class="upload">
                 <label for="upload">
