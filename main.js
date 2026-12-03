@@ -26,12 +26,14 @@ function resetValue(){
     grayscale.value='0';
     blur.value='0';
     hueRotate.value='0';
+    ctx.filter = 'none';
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 }
 
 onload = function (){
     download.style.display= 'none';
     reset.style.display= 'none';
-    imgBox.style.display='none';
+    imgBox.style.display='flex';
 }
 upload.onchange = function(){
     resetValue();
