@@ -341,7 +341,10 @@ canvas {
 .credits-footer {
     margin-top: 18px;
     display: flex;
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
+    gap: 8px;
 }
 
 .credit-badge {
@@ -377,6 +380,55 @@ canvas {
     color: #ffffff;
     font-weight: 700;
 }
+
+.whatsapp-contact {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    gap: 10px;
+    height: 40px;
+    text-decoration: none;
+    transition: 0.3s ease;
+    filter: drop-shadow(0 0 8px rgba(37, 211, 102, 0.75));
+}
+
+.whatsapp-contact:hover {
+    transform: scale(1.12);
+}
+
+.whatsapp-contact svg {
+    width: 28px;
+    height: 28px;
+    fill: #25d366;
+    flex-shrink: 0;
+}
+
+.whatsapp-message {
+    position: relative;
+    padding: 8px 12px;
+    border: 1px solid rgba(37, 211, 102, 0.75);
+    border-radius: 18px;
+    background: #110039;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.whatsapp-message::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -7px;
+    width: 12px;
+    height: 12px;
+    transform: translateY(-50%) rotate(45deg);
+    border-bottom: 1px solid rgba(37, 211, 102, 0.75);
+    border-left: 1px solid rgba(37, 211, 102, 0.75);
+    background: #110039;
+}
+
 /* شارة عرض أبعاد الصورة في الركن الشمال فوق */
 .dimensions-badge {
     position: absolute;
@@ -456,7 +508,7 @@ canvas {
         display: flex;
         flex-direction: column;
         width: 100%;
-        height: calc(100dvh - 88px);
+        height: calc(100dvh - 132px);
         padding: 10px;
         gap: 10px;
         border-radius: 18px;
@@ -556,6 +608,7 @@ canvas {
     .credits-footer {
         margin-top: 6px;
         flex-shrink: 0;
+        gap: 5px;
     }
 
     .credit-badge {
@@ -567,5 +620,20 @@ canvas {
     .credit-badge img {
         width: 18px;
         height: 18px;
+    }
+
+    .whatsapp-contact {
+        gap: 6px;
+        height: 32px;
+    }
+
+    .whatsapp-contact svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .whatsapp-message {
+        padding: 6px 9px;
+        font-size: 10px;
     }
 }

@@ -280,7 +280,7 @@ download.onclick = function () {
 
     // 4. حساب مقاس ومكان الشعار كعلامة مائية أسفل الصورة
     const minSide = Math.min(exportCanvas.width, exportCanvas.height);
-    const logoSize = Math.min(Math.max(24, Math.round(minSide * 0.055)), minSide);
+    const logoSize = Math.min(Math.max(40, Math.round(minSide * 0.14)), minSide);
     const padding = Math.min(Math.max(12, Math.round(minSide * 0.025)), (minSide - logoSize) / 2);
 
     // 5. إضافة الشعار وحده أسفل يمين الصورة
@@ -290,6 +290,8 @@ download.onclick = function () {
 
         exportCtx.save();
         exportCtx.globalAlpha = 0.85;
+        exportCtx.imageSmoothingEnabled = true;
+        exportCtx.imageSmoothingQuality = "high";
         exportCtx.beginPath();
         exportCtx.arc(logoX + logoSize / 2, logoY + logoSize / 2, logoSize / 2, 0, Math.PI * 2);
         exportCtx.clip();
