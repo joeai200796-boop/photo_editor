@@ -1,4 +1,4 @@
-const CACHE_NAME = "photo-editor-v2";
+const CACHE_NAME = "photo-editor-v3";
 const APP_SHELL = [
     "./",
     "./index.html",
@@ -6,8 +6,8 @@ const APP_SHELL = [
     "./main.js",
     "./manifest.webmanifest",
     "./joe ads logo .egy.png",
-    "./icons/icon-192.png",
-    "./icons/icon-512.png"
+    "./app-icon-192.png",
+    "./app-icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
