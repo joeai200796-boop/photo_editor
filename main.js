@@ -331,29 +331,27 @@ window.addEventListener("paste", (e) => {
 const installDialog = document.getElementById("install-dialog");
 const installConfirm = document.getElementById("install-confirm");
 const installDismiss = document.getElementById("install-dismiss");
-const installHelp = document.getElementById("install-help");
 const installPromptKey = "photo-editor-install-prompt-dismissed";
 let installPromptEvent = null;
-let installHelpVisible = false;
 
 function isAppInstalled() {
     return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 }
 
-function showInstallDialog() {
-    const isMobile = window.matchMedia("(max-width: 900px)").matches ||
+function isMobileDevice() {
+    return window.matchMedia("(max-width: 900px)").matches ||
         /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-    if (isMobile && !isAppInstalled() && localStorage.getItem(installPromptKey) !== "true") {
-        installDialog.hidden = false;
-        installConfirm.focus();
-    }
 }
 
 window.addEventListener("beforeinstallprompt", (event) => {
+    if (!isMobileDevice() || isAppInstalled() || localStorage.getItem(installPromptKey) === "true") {
+        return;
+    }
+
     event.preventDefault();
     installPromptEvent = event;
-    installConfirm.textContent = "تثبيت التطبيق";
+    installDialog.hidden = false;
+    installConfirm.focus();
 });
 
 window.addEventListener("appinstalled", () => {
@@ -362,34 +360,29 @@ window.addEventListener("appinstalled", () => {
 });
 
 installConfirm.addEventListener("click", async () => {
-    if (installPromptEvent) {
-        installPromptEvent.prompt();
-        await installPromptEvent.userChoice;
-        installPromptEvent = null;
+    if (!installPromptEvent) {
+        return;
+    }
+
+    const promptEvent = installPromptEvent;
+    installPromptEvent = null;
+    try {
+        promptEvent.prompt();
+        const choice = await promptEvent.userChoice;
+        if (choice.outcome === "accepted") {
+            localStorage.setItem(installPromptKey, "true");
+        }
         installDialog.hidden = true;
-        return;
+    } catch (error) {
+        console.error("App installation failed:", error);
+        installDialog.hidden = true;
     }
-
-    if (!installHelpVisible) {
-        installHelp.textContent = /iPhone|iPad|iPod/i.test(navigator.userAgent)
-            ? "من قائمة المشاركة في المتصفح، اختر «إضافة إلى الشاشة الرئيسية»."
-            : "افتح قائمة المتصفح (⋮)، ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».";
-        installHelp.hidden = false;
-        installHelpVisible = true;
-        installConfirm.textContent = "حسنًا";
-        return;
-    }
-
-    installDialog.hidden = true;
 });
 
 installDismiss.addEventListener("click", () => {
     localStorage.setItem(installPromptKey, "true");
+    installPromptEvent = null;
     installDialog.hidden = true;
-});
-
-window.addEventListener("load", () => {
-    window.setTimeout(showInstallDialog, 800);
 });
 
 if ("serviceWorker" in navigator) {
