@@ -283,7 +283,7 @@ download.onclick = function () {
     const padding = Math.max(12, Math.round(minSide * 0.025));      // هامش من الحواف
     const logoSize = Math.max(24, Math.round(minSide * 0.055));     // حجم اللوجو الدائري
     const fontSize = Math.max(12, Math.round(minSide * 0.028));     // حجم الخط
-    const text = "Edited by Joe Advertise";
+    
 
     exportCtx.font = `bold ${fontSize}px sans-serif`;
     const textWidth = exportCtx.measureText(text).width;
