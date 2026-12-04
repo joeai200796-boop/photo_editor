@@ -278,45 +278,18 @@ download.onclick = function () {
     // 3. نسخ الصورة المعدلة بكل فلاترها للكانفاس المؤقت
     exportCtx.drawImage(canvas, 0, 0);
 
-    // 4. حساب مقاسات العلامة المائية كنسبة من عرض الصورة (عشان تناسب الصور الصغيرة والكبيرة)
+    // 4. حساب مقاس ومكان الشعار كعلامة مائية أسفل الصورة
     const minSide = Math.min(exportCanvas.width, exportCanvas.height);
-    const padding = Math.max(12, Math.round(minSide * 0.025));      // هامش من الحواف
-    const logoSize = Math.max(24, Math.round(minSide * 0.055));     // حجم اللوجو الدائري
-    const fontSize = Math.max(12, Math.round(minSide * 0.028));     // حجم الخط
-    
+    const logoSize = Math.min(Math.max(24, Math.round(minSide * 0.055)), minSide);
+    const padding = Math.min(Math.max(12, Math.round(minSide * 0.025)), (minSide - logoSize) / 2);
 
-    exportCtx.font = `bold ${fontSize}px sans-serif`;
-    const textWidth = exportCtx.measureText(text).width;
-
-    // مقاس الكبسولة الخلفية للعلامة المائية
-    const badgePaddingX = Math.round(fontSize * 0.7);
-    const badgePaddingY = Math.round(fontSize * 0.45);
-    const badgeWidth = logoSize + textWidth + badgePaddingX * 2.5;
-    const badgeHeight = logoSize + badgePaddingY * 2;
-
-    // إحداثيات الركن السفلي الأيمن
-    const badgeX = exportCanvas.width - badgeWidth - padding;
-    const badgeY = exportCanvas.height - badgeHeight - padding;
-
-    // 5. رسم خلفية الكبسولة شبه الشفافة (بنفس هوية البراند)
-    exportCtx.save();
-    exportCtx.globalAlpha = 0.85;
-    exportCtx.fillStyle = "#110039";
-    exportCtx.beginPath();
-    exportCtx.roundRect(badgeX, badgeY, badgeWidth, badgeHeight, badgeHeight / 2);
-    exportCtx.fill();
-
-    // إطار بنفسجي فاتح خفيف حول الكبسولة
-    exportCtx.strokeStyle = "#c4b5fd";
-    exportCtx.lineWidth = Math.max(1, Math.round(minSide * 0.002));
-    exportCtx.stroke();
-
-    // 6. رسم اللوجو الدائري داخل الكبسولة
+    // 5. إضافة الشعار وحده أسفل يمين الصورة
     if (brandLogo.complete && brandLogo.naturalWidth > 0) {
-        const logoX = badgeX + badgePaddingX * 0.7;
-        const logoY = badgeY + badgePaddingY;
+        const logoX = exportCanvas.width - logoSize - padding;
+        const logoY = exportCanvas.height - logoSize - padding;
 
         exportCtx.save();
+        exportCtx.globalAlpha = 0.85;
         exportCtx.beginPath();
         exportCtx.arc(logoX + logoSize / 2, logoY + logoSize / 2, logoSize / 2, 0, Math.PI * 2);
         exportCtx.clip();
@@ -324,15 +297,7 @@ download.onclick = function () {
         exportCtx.restore();
     }
 
-    // 7. كتابة نص حقوق الملكية بجانب اللوجو
-    exportCtx.fillStyle = "#ffffff";
-    exportCtx.textBaseline = "middle";
-    const textX = badgeX + logoSize + badgePaddingX * 1.4;
-    const textY = badgeY + badgeHeight / 2;
-    exportCtx.fillText(text, textX, textY);
-    exportCtx.restore();
-
-    // 8. تصدير الصورة النهائية بالعلامة المائية واسم البراند
+    // 6. تصدير الصورة النهائية بالعلامة المائية واسم البراند
     download.download = `${currentFileName}-Joe_Advertise.${extension}`;
     download.href = exportCanvas.toDataURL(mimeType, 0.92);
 };
