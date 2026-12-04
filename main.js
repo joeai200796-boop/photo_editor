@@ -326,3 +326,76 @@ window.addEventListener("paste", (e) => {
         }
     }
 });
+
+// 14. تثبيت التطبيق وتشغيله دون إنترنت
+const installDialog = document.getElementById("install-dialog");
+const installConfirm = document.getElementById("install-confirm");
+const installDismiss = document.getElementById("install-dismiss");
+const installHelp = document.getElementById("install-help");
+const installPromptKey = "photo-editor-install-prompt-dismissed";
+let installPromptEvent = null;
+let installHelpVisible = false;
+
+function isAppInstalled() {
+    return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+}
+
+function showInstallDialog() {
+    const isMobile = window.matchMedia("(max-width: 900px)").matches ||
+        /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    if (isMobile && !isAppInstalled() && localStorage.getItem(installPromptKey) !== "true") {
+        installDialog.hidden = false;
+        installConfirm.focus();
+    }
+}
+
+window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    installPromptEvent = event;
+    installConfirm.textContent = "تثبيت التطبيق";
+});
+
+window.addEventListener("appinstalled", () => {
+    localStorage.setItem(installPromptKey, "true");
+    installDialog.hidden = true;
+});
+
+installConfirm.addEventListener("click", async () => {
+    if (installPromptEvent) {
+        installPromptEvent.prompt();
+        await installPromptEvent.userChoice;
+        installPromptEvent = null;
+        installDialog.hidden = true;
+        return;
+    }
+
+    if (!installHelpVisible) {
+        installHelp.textContent = /iPhone|iPad|iPod/i.test(navigator.userAgent)
+            ? "من قائمة المشاركة في المتصفح، اختر «إضافة إلى الشاشة الرئيسية»."
+            : "افتح قائمة المتصفح (⋮)، ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».";
+        installHelp.hidden = false;
+        installHelpVisible = true;
+        installConfirm.textContent = "حسنًا";
+        return;
+    }
+
+    installDialog.hidden = true;
+});
+
+installDismiss.addEventListener("click", () => {
+    localStorage.setItem(installPromptKey, "true");
+    installDialog.hidden = true;
+});
+
+window.addEventListener("load", () => {
+    window.setTimeout(showInstallDialog, 800);
+});
+
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+            console.error("Service worker registration failed:", error);
+        });
+    });
+}

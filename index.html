@@ -4,7 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Joe Advertise Pro Photo Editor - Edit, filter, transform, and export images directly in your browser.">
+    <meta name="theme-color" content="#110039">
     <title>Photo Editor | Joe Advertise</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
     <!-- 1. أيقونة التاب (Favicon) -->
     <link rel="icon" type="image/png" href="joe ads logo .egy.png">
     <link rel="stylesheet" href="style.css">
@@ -179,6 +182,18 @@
         <span class="whatsapp-message">For any Suggestions or Collaborations</span>
     </a>
 </footer>
+
+<div class="install-dialog" id="install-dialog" role="dialog" aria-modal="true" aria-labelledby="install-title" aria-describedby="install-description" lang="ar" dir="rtl" hidden>
+    <div class="install-dialog-card">
+        <h2 id="install-title">استخدم محرر الصور دون إنترنت</h2>
+        <p id="install-description">ثبّت التطبيق على هاتفك للوصول إليه بسهولة. بعد فتح الموقع مرة واحدة، يمكنك استخدام المحرر دون إنترنت.</p>
+        <p class="install-help" id="install-help" hidden></p>
+        <div class="install-dialog-actions">
+            <button type="button" class="install-confirm" id="install-confirm">تثبيت التطبيق</button>
+            <button type="button" class="install-dismiss" id="install-dismiss">ليس الآن</button>
+        </div>
+    </div>
+</div>
 
 <script src="main.js"></script>
 </body>

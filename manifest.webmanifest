@@ -1,0 +1,22 @@
+{
+  "name": "Joe Advertise Photo Editor",
+  "short_name": "Photo Editor",
+  "description": "Edit and export photos directly in your browser.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#110039",
+  "theme_color": "#110039",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
