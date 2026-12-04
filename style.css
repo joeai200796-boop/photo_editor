@@ -470,8 +470,7 @@ canvas {
     box-shadow: 0 0 10px rgba(124, 58, 237, 0.6);
 }
 
-.install-dialog[hidden],
-.install-help[hidden] {
+.install-dialog[hidden] {
     display: none;
 }
 
@@ -506,13 +505,6 @@ canvas {
     color: #e9d5ff;
     font-size: 14px;
     line-height: 1.7;
-}
-
-.install-dialog-card .install-help {
-    margin-top: 12px;
-    padding: 10px;
-    border-radius: 10px;
-    background: rgba(17, 0, 57, 0.65);
 }
 
 .install-dialog-actions {
